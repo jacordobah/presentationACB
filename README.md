@@ -33,34 +33,34 @@ A fresh `adminACB` compose seeds:
 
 ## Local demo data
 
-After the stack is running, execute from the workspace root:
+The workspace startup script loads the demo data automatically. To reload it
+manually, from the workspace root:
 
 ```powershell
-.\Seed-Demo.ps1
+.\Seed-Demo.cmd
 ```
+
+On Linux/macOS use `bash Seed-Demo.sh`.
 
 It creates the `MM01` routes 541 and 542, assigns `jbeltrano`, assigns
 `pepe preto` to PE01 of 541, and creates both trips for today. It is
-re-runnable and uses the KMZ geometry already stored in MongoDB. Run it again
-after a `docker compose down -v` / `Start Docker.bat`, which erases these rows.
+re-runnable and uses the KMZ geometry already stored in MongoDB. Data is
+preserved between normal starts; only `.\Start-ACB.ps1 -Reset`
+(or `./Start-ACB.sh --reset`) removes these rows.
 
 ## Run with Docker
 
-The app and both backends share the `acb-net` network. Create it once:
-
-```sh
-docker network create acb-net
-```
-
-Start adminACB, the API gateway (`gatewayACB`), geolocaACB and the Go GPS
-component from their repositories. Then, from this one:
+The app and both backends share the `acb-net` network. From the workspace root,
+`Start-ACB.ps1` (Windows) or `Start-ACB.sh` (Linux/macOS) creates the network and
+starts the whole stack. To run only this component:
 
 ```sh
 cp .env.example .env
 docker compose up -d --build
 ```
 
-Open https://localhost:8443 (self-signed certificate) or http://localhost:8088.
+Open https://localhost:8443 (self-signed certificate). The stack only publishes
+HTTPS; the HTTP port is not mapped.
 
 With a public HTTPS URL for phones:
 
